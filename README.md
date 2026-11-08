@@ -17,6 +17,9 @@ Claude uses this as a skill (`SKILL.md`). For a person, start here: find the loo
 | An episode with pixel Adzo | Adzo series | [formats/adzo-series.md](formats/adzo-series.md) |
 | An animated PostSocial explainer, no mascot | Playbook | [formats/playbook.md](formats/playbook.md) |
 | A cinematic AI-generated scene (paused) | AI video | [formats/ai-video.md](formats/ai-video.md) |
+| A TikTok carousel about a lab launch or posting from an agent | Launch carousel | [formats/launch-carousel.md](formats/launch-carousel.md) |
+
+**Starting from a reference?** Follow [reference intake](shared/reference-intake.md). Past references are in [references/INDEX.md](references/INDEX.md).
 
 Rules that apply to every format: [brand and look](shared/brand-and-look.md) · [script and captions](shared/script-and-captions.md) · [voice and audio](shared/voice-and-audio.md) · [covers](shared/covers.md) · [posting checklist](shared/posting-checklist.md)
 
@@ -36,6 +39,7 @@ Rules that apply to every format: [brand and look](shared/brand-and-look.md) · 
 | Fighter 2 | Fighter | **ElevenLabs** Liam · faster-whisper · **Remotion** |
 | Adzo Ep1–3 | Adzo series | **ElevenLabs** Adzo voice · faster-whisper · **Remotion** · Adzo poses made with **fal** (nano-banana) |
 | Team, Counter, News, Listicle | Playbook | **ElevenLabs** Liam · faster-whisper · **Remotion** · real postsocial.xyz screenshots and demo clips |
+| Launch carousels (Claude Duet, post from ChatGPT) | Launch carousel | Python writes HTML slides · **headless Chrome** renders 1080x1350 PNGs · real PostSocial screenshots |
 | Chase, Hoops, Recast | AI video | **fal** Kling 4 shots (Recast used motion control) · **Remotion** overlays and end card |
 
 Every final render then gets ffmpeg loudness normalization to -14 LUFS and a cover (Remotion still or HTML).
@@ -147,6 +151,21 @@ AI-generated shots of Aki with Remotion overlays: title bar, POSTED icon pops an
 <img src="examples/ai-video/cover-chase.jpg" width="160"> <img src="examples/ai-video/cover-hoops.jpg" width="160"> <img src="examples/ai-video/cover-recast.jpg" width="160">
 
 **Guide:** [formats/ai-video.md](formats/ai-video.md) · **Templates:** `reels/playbook/src/Chase.tsx`, `Hoops.tsx`, `Recast.tsx`
+
+---
+
+## Launch carousel (TikTok)
+Slide 1 hooks with a lab launch or a contrarian line, the middle teaches, PostSocial helps at the end. The slides wear the launching lab's look. These three passed 1,000 plays:
+
+<img src="examples/launch-carousel/winner-duet.jpg" width="100%">
+<img src="examples/launch-carousel/winner-terrible.jpg" width="100%">
+<img src="examples/launch-carousel/winner-stop.jpg" width="100%">
+
+What the template makes (Anthropic and OpenAI themes):
+
+<img src="examples/launch-carousel/template-claude-duet.jpg" width="49%"> <img src="examples/launch-carousel/template-chatgpt.jpg" width="49%">
+
+**Guide:** [formats/launch-carousel.md](formats/launch-carousel.md) · **Template:** `reels/carousels/gen.py`
 
 ---
 

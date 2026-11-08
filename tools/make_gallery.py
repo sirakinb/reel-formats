@@ -35,6 +35,12 @@ FMT = [
         ("chase", "Chase", "fal Kling 4 shots · Remotion overlays"),
         ("hoops", "Hoops", "fal Kling 4 shot · Remotion overlays"),
         ("recast", "Recast", "fal Kling motion control · Remotion overlays")]),
+    ("launch-carousel", "Launch carousel (TikTok)", "Lab launch or contrarian hook, how-to middle, PostSocial at the end", [
+        ("winner-duet", "Anthropic just launched Claude Duet: 1,331 plays, 36 saves", "Our winning post (references/tiktok-winners)"),
+        ("winner-terrible", "Claude is terrible at social media: 1,161 plays, 56 saves, 15 shares", "Our winning post"),
+        ("winner-stop", "Stop posting by hand: 1,058 plays", "Our winning post"),
+        ("template-claude-duet", "Template output, Anthropic theme", "reels/carousels/gen.py · HTML slides · headless Chrome"),
+        ("template-chatgpt", "Template output, OpenAI theme", "reels/carousels/gen.py · HTML slides · headless Chrome")]),
 ]
 W, PAD = 1296, 30
 os.makedirs("gallery", exist_ok=True)

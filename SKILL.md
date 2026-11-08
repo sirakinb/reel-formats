@@ -1,6 +1,6 @@
 ---
 name: reel-formats
-description: Make one of Aki's proven short-form video formats (talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel, a cover, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
+description: Make one of Aki's proven short-form formats (talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
 ---
 
 # Reel formats
@@ -22,6 +22,11 @@ All paths below are relative to `/Users/sirakinb/Otto` unless they start with `f
 | An episode with the pixel Adzo mascot | Adzo series | `formats/adzo-series.md` | Remotion |
 | An animated PostSocial explainer, no mascot (team, counter, news, listicle) | Playbook | `formats/playbook.md` | Remotion |
 | A cinematic AI-generated scene with overlays | AI video | `formats/ai-video.md` | fal/Kling (paused) + Remotion |
+| A TikTok carousel: a lab launch, or "post to 8 apps from [agent]" | Launch carousel | `formats/launch-carousel.md` | `reels/carousels/gen.py` (HTML → PNG) |
+
+**Platform split:** TikTok gets carousels (they beat every reel there), Instagram gets reels tested as trial reels, Facebook waits for a page.
+
+**When Aki sends a reference link,** run `shared/reference-intake.md` first.
 
 If two fit, ask Aki one short question. If the topic is a news item about a tool, default to the talking head. If it's a PostSocial feature with a reference reel attached, default to the reference remake.
 
