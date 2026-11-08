@@ -20,6 +20,26 @@ Claude uses this as a skill (`SKILL.md`). For a person, start here: find the loo
 
 Rules that apply to every format: [brand and look](shared/brand-and-look.md) · [script and captions](shared/script-and-captions.md) · [voice and audio](shared/voice-and-audio.md) · [covers](shared/covers.md) · [posting checklist](shared/posting-checklist.md)
 
+## How each example was made
+
+| Example | Format | Built with |
+|---|---|---|
+| GPT Image 2.6 | Talking head | Aki filmed on iPhone · faster-whisper transcript · **Remotion** · headless-Chrome screenshots and OpenAI launch clips · synthesized cut ticks · ffmpeg |
+| Cloudflare security skill | Talking head | Aki filmed · faster-whisper · **Remotion** · synthesized security sound pack · ffmpeg |
+| Upsy | Talking head | Aki filmed · faster-whisper · **Remotion** · Upsy screen captures · ffmpeg |
+| Own Your Agent | Faceless explainer | Aki's own voice recording (alt takes: ElevenLabs Aki clone, Adzo, Liam) · faster-whisper · **HyperFrames** (a Python script writes the HTML scenes) |
+| Claude can now post trial reels | Reference remake | **Apify** (download the reference) · demucs (split its audio) · **ElevenLabs** Aki clone · faster-whisper · **HyperFrames** · Python-synthesized sound pack |
+| ChatGPT can now run your Instagram | Reference remake | Same as trial reels, plus a **Three.js** 3D plug-and-socket opening inside HyperFrames |
+| Why AI wants the rules in your head | 3D brand explainer | **HyperFrames** 3D Brand Explainer style-sampling template · **ElevenLabs** Aki clone · HyperFrames again for the 9:16 cut |
+| Human Adzo influencer | Avatar influencer | **ElevenLabs** Adzo voice · **HeyGen** talking avatar (generated through HyperFrames media-use, uses credits) · **HyperFrames** pop-ups and captions · faster-whisper |
+| Fighter reel 1 | Fighter | Gemini TTS voice "Puck" · faster-whisper · **Remotion** · ffmpeg-synthesized sound effects |
+| Fighter 2 | Fighter | **ElevenLabs** Liam · faster-whisper · **Remotion** |
+| Adzo Ep1–3 | Adzo series | **ElevenLabs** Adzo voice · faster-whisper · **Remotion** · Adzo poses made with **fal** (nano-banana) |
+| Team, Counter, News, Listicle | Playbook | **ElevenLabs** Liam · faster-whisper · **Remotion** · real postsocial.xyz screenshots and demo clips |
+| Chase, Hoops, Recast | AI video | **fal** Kling 4 shots (Recast used motion control) · **Remotion** overlays and end card |
+
+Every final render then gets ffmpeg loudness normalization to -14 LUFS and a cover (Remotion still or HTML).
+
 ---
 
 ## Talking head
