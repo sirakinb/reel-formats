@@ -2,6 +2,8 @@
 
 The playbook for every short-form video format Aki has approved for PostSocial and @sirakinb. Each format below shows what it looks like (frames from a real finished reel, plus its cover), when to use it, and the guide with the exact steps.
 
+**Quick look:** one sheet per format, with frames from every reel and its covers, is in [`gallery/`](gallery).
+
 Claude uses this as a skill (`SKILL.md`). For a person, start here: find the look you want, then open its guide.
 
 | I want to make… | Format | Guide |
