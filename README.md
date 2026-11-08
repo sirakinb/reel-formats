@@ -123,9 +123,8 @@ AI-generated shots of Aki with Remotion overlays: title bar, POSTED icon pops an
 <img src="examples/ai-video/chase.jpg" width="100%">
 <img src="examples/ai-video/hoops.jpg" width="100%">
 <img src="examples/ai-video/recast.jpg" width="100%">
-<img src="examples/ai-video/fatak.jpg" width="100%">
 
-<img src="examples/ai-video/cover-chase.jpg" width="160"> <img src="examples/ai-video/cover-hoops.jpg" width="160"> <img src="examples/ai-video/cover-recast.jpg" width="160"> <img src="examples/ai-video/cover-fatak.jpg" width="160">
+<img src="examples/ai-video/cover-chase.jpg" width="160"> <img src="examples/ai-video/cover-hoops.jpg" width="160"> <img src="examples/ai-video/cover-recast.jpg" width="160">
 
 **Guide:** [formats/ai-video.md](formats/ai-video.md) · **Templates:** `reels/playbook/src/Chase.tsx`, `Hoops.tsx`, `Recast.tsx`
 
