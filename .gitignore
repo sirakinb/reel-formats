@@ -2,3 +2,8 @@
 .env
 *.mp4
 node_modules/
+references/rpn-roberto/
+references/rpn-zapier-style/
+*.info.json
+.open-tmp.html
+.endcard-tmp.html

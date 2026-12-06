@@ -1,19 +1,21 @@
 ---
 name: reel-formats
-description: Make one of Aki's proven short-form formats (talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
+description: Make one of Aki's proven short-form formats (RPN talking head, green-screen news, talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel, quick cleanup of someone else's clip) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, music or the end card, wants a clip cleaned up, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
 ---
 
 # Reel formats
 
-Every format here has been delivered at least once and approved by Aki. Each one has a guide in `formats/`, a picture of how it looks in `examples/`, and a template folder in `/Users/sirakinb/Otto/reels` that you copy rather than rebuild.
+Every format here has been delivered at least once and approved by Aki. Each one has a guide in `formats/`, a picture of how it looks in `examples/`, and a template to copy rather than rebuild. The newest formats ship their code inside this skill (`templates/`), so they work in any project; the older ones point at project folders under `Otto/reels`.
 
-All paths below are relative to `/Users/sirakinb/Otto` unless they start with `formats/`, `shared/`, `examples/` or `tools/` (those are inside this skill).
+Paths that start with `formats/`, `shared/`, `examples/`, `templates/` or `tools/` are inside this skill. Other paths are relative to the Otto workspace (`/Users/sirakinb/Otto`); in another project, use the bundled templates and ask Aki for the assets (music library, logos) if they aren't there.
 
 ## 1. Pick the format
 
 | Aki wants… | Format | Guide | Tool |
 |---|---|---|---|
-| Aki on camera reacting to news or a tool, fast cuts | Talking head | `formats/talking-head.md` | Remotion |
+| **Aki's current talking-head look:** news or a hot take from a call or desk take, official footage on top, Aki below, photo-title open, music, end card | RPN talking head | `formats/rpn-talking-head.md` | Remotion (`templates/rpn-talking-head`) |
+| One news item with official documents to show, Aki cut out in front of them | Green-screen news | `formats/green-screen-news.md` | Remotion (`templates/green-screen-news`) |
+| Aki on camera, layout switching face / split / full graphic (Nick Saraev style) | Talking head | `formats/talking-head.md` | Remotion |
 | A voice-led explainer with no face, kinetic words and UI cards | Faceless explainer | `formats/faceless-explainer.md` | HyperFrames |
 | "Make one like this reel" (a reference link) | Reference remake | `formats/reference-remake.md` | HyperFrames (+ Three.js) |
 | A cinematic concept film, then a vertical cut | 3D brand explainer | `formats/3d-brand-explainer.md` | HyperFrames style sampling |
@@ -23,12 +25,14 @@ All paths below are relative to `/Users/sirakinb/Otto` unless they start with `f
 | An animated PostSocial explainer, no mascot (team, counter, news, listicle) | Playbook | `formats/playbook.md` | Remotion |
 | A cinematic AI-generated scene with overlays | AI video | `formats/ai-video.md` | fal/Kling (paused) + Remotion |
 | A TikTok carousel: a lab launch, or "post to 8 apps from [agent]" | Launch carousel | `formats/launch-carousel.md` | `reels/carousels/gen.py` (HTML → PNG) |
+| Fix someone else's finished clip: louder, cut stumbles, smooth jumps, grade, strip intros | Quick cleanup | `formats/quick-cleanup.md` | ffmpeg (`templates/quick-cleanup`) |
+| A new cover, open, music bed or end card on a finished reel | Finish | `shared/music-and-end-card.md`, `shared/covers.md` | `templates/photo-open/finish.sh` |
 
 **Platform split:** TikTok gets carousels (they beat every reel there), Instagram gets reels tested as trial reels, Facebook waits for a page.
 
 **When Aki sends a reference link,** run `shared/reference-intake.md` first.
 
-If two fit, ask Aki one short question. If the topic is a news item about a tool, default to the talking head. If it's a PostSocial feature with a reference reel attached, default to the reference remake.
+If two fit, ask Aki one short question. If the topic is news about a tool or AI, default to the RPN talking head. If it's a PostSocial feature with a reference reel attached, default to the reference remake.
 
 ## 2. Work through the shared steps
 
@@ -38,17 +42,19 @@ Every format follows the same eight steps. The format guide tells you what chang
 2. **Script.** Write it with the content-system skill (hook, 60–75 s cap, verdict). Check every product claim against the product's own site or docs.
 3. **Voice.** Aki films, or use the right ElevenLabs voice (`shared/voice-and-audio.md`). Get word timestamps with faster-whisper.
 4. **Build.** Copy the template folder named in the format guide, then key every visual to a spoken word.
-5. **Sound.** Add a cue on every motion event, then normalize to -14 LUFS.
-6. **Review.** Render a contact sheet, look at it, and fix text that touches the top 240 px or the bottom 240 px.
-7. **Cover.** Make a 1080x1920 cover (`shared/covers.md`).
-8. **Deliver.** Write a caption, make a 720p `-phone` copy, send both to Aki, and add the reel to `reels/INDEX.md`. Run the checklist in `shared/posting-checklist.md`.
+5. **Sound.** Talking heads: swooshes on layout changes only. Animated reels: a cue on every motion event. @sirakinb reels: a licensed music bed and the Automation Hour end card (`shared/music-and-end-card.md`). Normalize to -14 LUFS.
+6. **Review.** Re-transcribe around every cut (no clipped words), render a contact sheet, and fix text in the top or bottom 240 px, graphics held over ~2.5 s, and frozen clips.
+7. **Cover.** Frame 0 is the cover: the photo-title open for @sirakinb (`shared/covers.md`).
+8. **Deliver.** Write a caption, make a 720p `-phone` copy, send both to Aki, and log it. Run `shared/posting-checklist.md`, which also covers posting through the Post Social MCP (per-platform limits and covers).
 
 ## 3. Rules that apply to every format
 
-- **Look:** Pentridge by default (black, #a855f7, Geist and Geist Mono). The exception is a reference remake, where you match the reference's look and swap in PostSocial purple (`shared/brand-and-look.md`).
+- **Look:** Pentridge by default (black, Pentridge purple #7c52ff, Bebas Neue for opens, Departure Mono for RPN captions, Geist and Geist Mono). The exception is a reference remake, where you match the reference's look and swap in PostSocial purple (`shared/brand-and-look.md`).
 - **Real assets:** use real logos and real product UI, never redrawn ones. Only show agent logos that postsocial.xyz/docs/connect lists.
 - **Banned:** "nobody's talking about" (and variants), "here's exactly how", "here's what you need to know", and the word "ship".
-- **People:** never use a real person's likeness except Aki's. ChaseDruski stays unposted.
+- **People:** no real person's likeness except Aki's, unless Aki asks for one on a cover or open (public-domain or CC photo, credited). Call guests are never in frame. ChaseDruski stays unposted.
+- **Never clip a word:** cut from the audio, not Whisper's times, and re-check every cut (`shared/voice-and-audio.md`).
+- **No kicker tags:** covers and opens carry only the headline Aki gives.
 - **AI label:** turn it on for Adzo, the avatar and any AI video.
 - **CTA:** say "free web app" and "2 social accounts", and show postsocial.xyz. A "comment WORD" CTA only works once DM automation is live, so flag that every time.
 - **Budget:** no fal, Kling, Higgsfield or Seedance shots unless Aki brings that budget back. Research runs on Apify.
@@ -63,3 +69,5 @@ Every format follows the same eight steps. The format guide tells you what chang
 - Voice script: `reels/playbook/vo/say.py`. Transcribe: `research/transcribe.py`
 - Sound: `reels/playbook/sfx-tech` (cut ticks), `reels/playbook/sfx-security`, `reels/trial-reels/sfx.py`
 - Frame strips for a new example: `tools/make_strip.sh <video> <out.jpg> [frames]`
+- Transcribe (bundled): `tools/transcribe.py`. Kits: `templates/README.md`.
+- Music library: `reels/skills-explainer/templates/animated-science-explainer/series/science-explainer/kit/sound-licensed/music`. End-card image: `templates/photo-open/automation-hour.jpg`.

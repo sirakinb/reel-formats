@@ -41,6 +41,11 @@ FMT = [
         ("winner-stop", "Stop posting by hand: 1,058 plays", "Our winning post"),
         ("template-claude-duet", "Template output, Anthropic theme", "reels/carousels/gen.py · HTML slides · headless Chrome"),
         ("template-chatgpt", "Template output, OpenAI theme", "reels/carousels/gen.py · HTML slides · headless Chrome")]),
+    ("rpn-talking-head", "RPN talking head", "Official footage on top, Aki below, photo-title open, music bed, end card", [
+        ("frames", "The best AI agent I've used", "Zoom take · audio-snapped cuts · depth cutout · Grok Bot film b-roll · Remotion · origins.mp3 bed"),
+        ("grok-build", "Cursor is now Grok Build", "Zoom take · public-domain Elon photo open · Remotion · close.mp3 bed")]),
+    ("green-screen-news", "Green-screen news", "Aki cut out in front of the real source pages", [
+        ("frames", "23-hour trading starts today", "iPhone take · Apple Vision cutout · NYSE/Nasdaq captures · Remotion · finish.sh (Buffett open, aftermath.mp3, end card)")]),
 ]
 W, PAD = 1296, 30
 os.makedirs("gallery", exist_ok=True)

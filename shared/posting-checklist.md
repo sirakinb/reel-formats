@@ -1,16 +1,54 @@
 # Posting checklist
 
-Run this before you tell Aki a reel is ready.
+Run this before you tell Aki a reel is ready, and again before posting or scheduling.
 
+## The file
 - [ ] 1080x1920, 30 fps, H.264, audio at -14 LUFS.
-- [ ] A 720p `-phone` copy for review on the phone.
-- [ ] A contact sheet checked: no text in the top 240 px or the bottom 240 px, and no animation cut off early (about 2 s per animation).
-- [ ] Every claim matches the product's own site or docs.
+- [ ] A 720p `-phone` copy for review. SendUserFile won't deliver files over 30 MB to the phone, so send the phone copy.
+- [ ] Re-transcribe around every cut and the last line: no clipped or doubled words.
+- [ ] Contact sheet checked:
+  - no text in the top 240 px or the bottom 240 px
+  - no graphic held longer than about 2.5 s
+  - no frozen clip
+  - every animation gets about 2 s
+- [ ] @sirakinb reels: music bed in, and the Automation Hour card fades in after the last word and holds 3 s (`shared/music-and-end-card.md`).
+- [ ] Cover = frame 0, checked in the 3:4 crop (y 240–1680).
+
+## The words
+- [ ] Every claim matches the product's own site or docs. Dated claims are re-checked on the posting day.
 - [ ] No banned phrases, and no "ship".
-- [ ] No real person's likeness except Aki's.
-- [ ] Cover made and checked in the 3:4 crop.
-- [ ] Caption: 2–5 sentences, ends on a question, 8–12 hashtags, "free web app", "2 social accounts", postsocial.xyz.
-- [ ] CTA flagged if it says "comment WORD" (needs DM automation).
+- [ ] No real person's likeness unless Aki asked for it, and then only from a public-domain or CC photo, credited in the caption notes.
+- [ ] Caption:
+  - **@sirakinb:** 3–6 short lines in Aki's voice, then five hashtags. Add "Not financial advice." on trading topics.
+  - **PostSocial:** 2–5 sentences ending on a question, plus "free web app", "2 social accounts" and postsocial.xyz.
+- [ ] A "comment WORD" CTA is flagged; it needs DM automation.
 - [ ] AI-content label noted if the reel has Adzo, the avatar or AI video.
-- [ ] Added to `reels/INDEX.md` with the final file, cover and caption paths.
-- [ ] Sent to Aki with SendUserFile. Never post or schedule without a yes.
+
+## Posting through the Post Social MCP
+Never post or schedule without Aki's yes for that post. Use `list_social_accounts` to get account IDs; don't hard-code them.
+
+**Uploading media:**
+1. `start_media_upload` with `single_part: true`.
+2. `curl -H "Expect:" -X PUT --upload-file f.mp4 '<url>'`.
+3. `finish_media_upload`.
+4. `get_media` until it reads `ready`. This can take a minute, so wait with a background `sleep 45`; don't poll in a loop.
+
+**Before posting:**
+- Run `validate_post` first. It catches length limits.
+- Schedule with `scheduled_at` in ISO 8601 with a timezone, for example `2026-12-06T09:00:00-05:00`. Use `publish: "now"` only when Aki says now.
+
+**Per platform:**
+
+| Platform | Settings and limits |
+|---|---|
+| Instagram | `media_type: reel`. Cover: `cover_media_id` (upload the cover JPG) or `cover_time_ms: 0`. |
+| TikTok | `delivery_mode: direct` with `privacy_level: PUBLIC_TO_EVERYONE` and `comments_enabled: true` (ask for the audience; never assume). Direct posts can only use a frame as the cover, so use `cover_time_ms: 0`. **Inbox drafts carry no caption**; Aki pastes it in the app. |
+| YouTube Shorts | `title` (100 characters max, required) and `privacy_status`. The caption becomes the description. Cover: `cover_media_id` or `cover_time_ms`. Check whether the same video is already on the channel. |
+| Threads | `media_type: video`, 500 characters max: trim hashtags with a per-account `text` override. No cover option, so frame 0 is the cover. |
+| X | `media_type: video`, 280 characters max (links count 23): write a short `text` override. Video limit is 2:20. Billed at 5¢ a post, 25¢ with a link. No cover option. |
+| LinkedIn | `media_type: video`, `title`, 3,000 characters max. |
+| Facebook | **Pages only.** Meta closed posting to personal profiles for all outside apps in 2018. For a personal profile, use Instagram's Accounts Center → Sharing across profiles. |
+
+**After posting:**
+- Call `get_post` after a minute for the live links. TikTok direct posts often return no link.
+- Log the post ID, media ID and live links next to the caption, and add the reel to the project's index.
