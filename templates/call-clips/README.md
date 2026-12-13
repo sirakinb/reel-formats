@@ -35,4 +35,4 @@ Clean a file rendered elsewhere (a leftover Zoom data or chapter track made TikT
 ## Requirements
 ffmpeg with libass, uv, and Google Chrome for the cover (set `CHROME` if it isn't in /Applications). `cut.mov` is CRF 12 and large: leave a few GB free.
 
-`fin` was last run end to end on the 11 Dec 2026 project; the cleaned-up copy here passed `prep` through `guard` on a test slice.
+Tested end to end on 13 Dec 2026 on a 130 s slice of a real call: `prep` through `frame0` ran clean. `who.py` found the host and both guest moments, the 48.5 s clip matched the hand-made original, the outputs carry only one video and one audio stream, and `guard` flagged the one join that sits 0.09 s from a guest. Check those frames by eye. If a phrase isn't found, read `work/transcript.txt`: Whisper may hear it slightly differently each run ("as big" for "a big"), so match a shorter phrase.
