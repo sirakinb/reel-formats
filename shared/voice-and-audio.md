@@ -16,7 +16,7 @@
 - For HyperFrames style-sampling films, voice through `reels/skills-explainer/skills-film/tools/eleven-tts.mjs` (route 3 of the kit's `voice.py`).
 
 ## Word timestamps
-- `uv run --with faster-whisper --with numpy python tools/transcribe.py <audio-or-video> words.json` (faster-whisper; `tools/transcribe.py` ships with this skill). Every format keys its visuals to these word times. Don't time anything by hand.
+- `uv run --with faster-whisper --with numpy python tools/transcribe.py <audio-or-video> words.json` (faster-whisper; `tools/transcribe.py` comes with this skill). Every format keys its visuals to these word times. Don't time anything by hand.
 
 ## Sound design
 - **Talking heads (rule since 2026-11-25): soft swooshes on layout changes and nothing else.** Aki rejected cut ticks ("didn't go well with the video") and a synthesized pack of snaps, pops, slams, typing and chimes ("only use swooshes"). Use `swoosh.wav` / `airy.wav` / `whoosh.wav`, rotated, at about 0.22 volume (0.3 on full-screen beats).

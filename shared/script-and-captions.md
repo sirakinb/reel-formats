@@ -18,11 +18,12 @@
 - "VIA" source tags and "TELL ME BELOW" cards on screen (credit sources in the caption)
 
 ## Caption
-- 2–5 sentences that make sense without the video, ending on a question.
-- 8–12 hashtags on their own line.
+- 2–5 short parts that make sense without the video, ending on a question. On @sirakinb, put a blank line between every part.
+- Five hashtags on their own line (@sirakinb). A series uses only its own tag (for example #thecagedoga).
 - PostSocial: say it's a **free web app**, that **2 social accounts** are free, and give **postsocial.xyz** or "link in bio".
 - Save it next to the reel as `caption.md`.
 
 ## CTA
 - Default: "postsocial.xyz" or "link in bio".
-- "Comment WORD and I'll send you…" only once DM automation is live. Aki chose "comment POST" for the reference remakes, so keep it when asked, and still flag the DM automation.
+- "Comment WORD and I'll send you…" works on Instagram and Facebook through a Post Social comment-to-DM automation on that post (`shared/comment-to-dm.md`). Set it up only with Aki's yes.
+- TikTok and YouTube have no comment-to-DM, so don't say "comment WORD" there. Put the link in the caption only if Aki wants it there; for sponsored posts Aki may prefer no link at all.

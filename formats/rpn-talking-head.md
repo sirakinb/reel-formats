@@ -25,7 +25,7 @@
 3. **Cut:** set `ranges` and `fix` for the clip in `edit.py`, then run `uv run --with numpy python -I edit.py c1`. It writes `src/edit.json`.
    - Range ends snap to the first real pause after the planned end. Pauses inside a range are trimmed, keeping 0.15 s of air after a word.
    - **Check every range end by ear or waveform.** Whisper ends words early, and words with a stop consonant have a silent gap mid-word ("com- -puters"). If the waveform shows sound restarting within 0.4 s of the cut, push the range end past it.
-4. **Depth look:** `./depth.sh c1`, then copy it to `public/video/take.mp4`. Aki's camera is mirrored in `rpn.tsx`; that's his request.
+4. **Depth look:** `./depth.sh c1`, then copy it to `public/video/take.mp4`. `rpn.tsx` flips the camera for Zoom takes only (Aki's request); phone selfie takes stay unmirrored, so turn the flip off for them.
 5. **B-roll:** download official films into `broll/src`, list the cuts in `clips.py`, then run `python3 clips.py`. Cut at shot boundaries so no stranger's face shows. Capture real pages with `cap2.mjs`.
 6. **Beats** in `src/Main.tsx`: each beat starts on a spoken word, `at('word', nth)`.
    - **Hold no graphic longer than about 2.5 s.** Aki called a 9.6 s credit meter boring. Split long stretches into meter → logo → footage → meter, or page → page → page.

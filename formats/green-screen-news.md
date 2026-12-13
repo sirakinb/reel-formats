@@ -2,7 +2,7 @@
 
 ![Green-screen news frames](../examples/green-screen-news/frames.jpg)
 
-**What it is:** Aki is cut out (Apple Vision person segmentation) and stands in the lower half of the frame. Behind and above him are the real source pages: an exchange's rules page or an FAQ, slowly pushing in on the highlighted line. Simple built graphics swap in between, such as a date card, a 24-hour dial, a spread diagram or a checklist. Captions are bold sans in white boxes, with the active word in Pentridge purple. It's the TikTok tech/finance-news look.
+**What it is:** Aki is cut out (Apple Vision person segmentation) and stands in the lower half of the frame. Behind and above Aki are the real source pages: an exchange's rules page or an FAQ, slowly pushing in on the highlighted line. Simple built graphics swap in between, such as a date card, a 24-hour dial, a spread diagram or a checklist. Captions are bold sans in white boxes, with the active word in Pentridge purple. It's the TikTok tech/finance-news look.
 
 **Use it when:** a single news item with official documents to show (markets, regulation, a launch date) and a selfie take from Aki. Aki picked it from the six-style test.
 
@@ -30,5 +30,5 @@
 
 ## Notes
 - The working copies (take.mp4, cutout.webm) are large. If you delete them, the cover can still change: put a new open over the finished render with `finish.sh` instead of rebuilding.
-- Trading topics need "Not financial advice." in the caption. Aki has traded for about 6 years, so never script him as a beginner.
+- Trading topics need "Not financial advice." in the caption. Aki has traded for about 6 years, so never script Aki as a beginner.
 - When it posts on the day of the event, rewrite the caption and the open for that day ("starts today", "from 9 pm ET tonight"). Re-check the date against the official source first.

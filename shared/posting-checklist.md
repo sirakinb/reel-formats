@@ -4,6 +4,7 @@ Run this before you tell Aki a reel is ready, and again before posting or schedu
 
 ## The file
 - [ ] 1080x1920, 30 fps, H.264, audio at -14 LUFS.
+- [ ] Only one video and one audio stream (`ffprobe`). Zoom and screen recordings can carry a data or chapter track that makes TikTok fail with `tiktok_internal`; remux with `-map 0:v:0 -map 0:a:0 -dn -map_chapters -1 -map_metadata -1`.
 - [ ] A 720p `-phone` copy for review. SendUserFile won't deliver files over 30 MB to the phone, so send the phone copy.
 - [ ] Re-transcribe around every cut and the last line: no clipped or doubled words.
 - [ ] Contact sheet checked:
@@ -21,8 +22,9 @@ Run this before you tell Aki a reel is ready, and again before posting or schedu
 - [ ] Caption:
   - **@sirakinb:** 3–6 short lines in Aki's voice, then five hashtags. Add "Not financial advice." on trading topics.
   - **PostSocial:** 2–5 sentences ending on a question, plus "free web app", "2 social accounts" and postsocial.xyz.
-- [ ] A "comment WORD" CTA is flagged; it needs DM automation.
-- [ ] AI-content label noted if the reel has Adzo, the avatar or AI video.
+- [ ] A "comment WORD" CTA has a comment-to-DM automation planned for that post, with Aki's yes (`shared/comment-to-dm.md`). Not on TikTok or YouTube.
+- [ ] Sponsored: on-screen #ad, sponsor approval, platform disclosure toggles (`shared/sponsored-posts.md`).
+- [ ] AI-content label noted if the reel has Adzo, the avatar, AI video or an AI drama episode (TikTok: `ai_generated: true`).
 
 ## Posting through the Post Social MCP
 Never post or schedule without Aki's yes for that post. Use `list_social_accounts` to get account IDs; don't hard-code them.
@@ -43,12 +45,13 @@ Never post or schedule without Aki's yes for that post. Use `list_social_account
 |---|---|
 | Instagram | `media_type: reel`. Cover: `cover_media_id` (upload the cover JPG) or `cover_time_ms: 0`. |
 | TikTok | `delivery_mode: direct` with `privacy_level: PUBLIC_TO_EVERYONE` and `comments_enabled: true` (ask for the audience; never assume). Direct posts can only use a frame as the cover, so use `cover_time_ms: 0`. **Inbox drafts carry no caption**; Aki pastes it in the app. |
-| YouTube Shorts | `title` (100 characters max, required) and `privacy_status`. The caption becomes the description. Cover: `cover_media_id` or `cover_time_ms`. Check whether the same video is already on the channel. |
+| YouTube Shorts | `title` (100 characters max, required) and `privacy_status`. The caption becomes the description. Cover: `cover_media_id` or `cover_time_ms`. Check whether the same video is already on the channel. Since 13 Dec 2026 YouTube posts publish without an approval step; still check `get_post` for the link. |
 | Threads | `media_type: video`, 500 characters max: trim hashtags with a per-account `text` override. No cover option, so frame 0 is the cover. |
 | X | `media_type: video`, 280 characters max (links count 23): write a short `text` override. Video limit is 2:20. Billed at 5¢ a post, 25¢ with a link. No cover option. |
 | LinkedIn | `media_type: video`, `title`, 3,000 characters max. |
-| Facebook | **Pages only.** Meta closed posting to personal profiles for all outside apps in 2018. For a personal profile, use Instagram's Accounts Center → Sharing across profiles. |
+| Facebook | **Pages only.** Meta closed posting to personal profiles for all outside apps in 2018. Aki's personal profile, which performs best, already gets every Instagram reel through Instagram's auto-share, so don't post there separately. |
 
 **After posting:**
 - Call `get_post` after a minute for the live links. TikTok direct posts often return no link.
-- Log the post ID, media ID and live links next to the caption, and add the reel to the project's index.
+- Log the post ID, media ID and live links next to the caption (in the project folder, never in this repo), and add the reel to the project's index.
+- Posts that already went out can't be deleted through Post Social (`cancel_post` only stops unsent ones). Aki deletes them in the apps.

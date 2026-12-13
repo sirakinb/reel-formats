@@ -18,9 +18,15 @@ Claude uses this as a skill (`SKILL.md`). For a person, start here: find the loo
 | PostSocial beating a chore, as a game | Fighter | [formats/fighter.md](formats/fighter.md) |
 | An episode with pixel Adzo | Adzo series | [formats/adzo-series.md](formats/adzo-series.md) |
 | An animated PostSocial explainer, no mascot | Playbook | [formats/playbook.md](formats/playbook.md) |
-| A cinematic AI-generated scene (paused) | AI video | [formats/ai-video.md](formats/ai-video.md) |
+| A cinematic AI-generated scene | AI video | [formats/ai-video.md](formats/ai-video.md) |
 | A TikTok carousel about a lab launch or posting from an agent | Launch carousel | [formats/launch-carousel.md](formats/launch-carousel.md) |
 | A cleanup of someone else's clip (louder, stumbles cut, colour) | Quick cleanup | [formats/quick-cleanup.md](formats/quick-cleanup.md) |
+| Clips of me from a long call recording, guests never in frame | Call clips | [formats/call-clips.md](formats/call-clips.md) |
+| An episode of an AI drama series | AI drama series | [formats/ai-drama-series.md](formats/ai-drama-series.md) |
+| A news carousel for the Pentridge Media accounts | News carousel | [formats/news-carousel.md](formats/news-carousel.md) |
+| A phone tutorial that talks to your Claude, prompt in the caption | Talk to Claude | [formats/talk-to-claude.md](formats/talk-to-claude.md) |
+| A paid collab or brand deal | Sponsored post | [shared/sponsored-posts.md](shared/sponsored-posts.md) |
+| A "comment WORD" CTA, with or without an email first | Comment-to-DM | [shared/comment-to-dm.md](shared/comment-to-dm.md) |
 | A new cover, open, music or end card on a finished reel | Finish | [shared/music-and-end-card.md](shared/music-and-end-card.md) |
 
 **Starting from a reference?** Follow [reference intake](shared/reference-intake.md). Past references are in [references/INDEX.md](references/INDEX.md).

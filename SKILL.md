@@ -1,11 +1,11 @@
 ---
 name: reel-formats
-description: Make one of Aki's proven short-form formats (RPN talking head, green-screen news, talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel, quick cleanup of someone else's clip) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, music or the end card, wants a clip cleaned up, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
+description: Make one of Aki's proven short-form formats (RPN talking head, green-screen news, talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel, quick cleanup of someone else's clip, call clips, AI drama series, news carousel, talk to Claude, sponsored posts) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, music or the end card, wants a clip cleaned up, clips cut from a call, a drama episode, a sponsored post or a comment-to-DM CTA, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
 ---
 
 # Reel formats
 
-Every format here has been delivered at least once and approved by Aki. Each one has a guide in `formats/`, a picture of how it looks in `examples/`, and a template to copy rather than rebuild. The newest formats ship their code inside this skill (`templates/`), so they work in any project; the older ones point at project folders under `Otto/reels`.
+Every format here has been delivered at least once and approved by Aki. Each one has a guide in `formats/`, a picture of how it looks in `examples/`, and a template to copy rather than rebuild. The newest formats keep their code inside this skill (`templates/`), so they work in any project; the older ones point at project folders under `Otto/reels`.
 
 Paths that start with `formats/`, `shared/`, `examples/`, `templates/` or `tools/` are inside this skill. Other paths are relative to the Otto workspace (`/Users/sirakinb/Otto`); in another project, use the bundled templates and ask Aki for the assets (music library, logos) if they aren't there.
 
@@ -26,9 +26,14 @@ Paths that start with `formats/`, `shared/`, `examples/`, `templates/` or `tools
 | A cinematic AI-generated scene with overlays | AI video | `formats/ai-video.md` | fal/Kling (paused) + Remotion |
 | A TikTok carousel: a lab launch, or "post to 8 apps from [agent]" | Launch carousel | `formats/launch-carousel.md` | `reels/carousels/gen.py` (HTML → PNG) |
 | Fix someone else's finished clip: louder, cut stumbles, smooth jumps, grade, strip intros | Quick cleanup | `formats/quick-cleanup.md` | ffmpeg (`templates/quick-cleanup`) |
+| High-value clips of Aki from a long call recording (Automation Hour, Zoom), guests never in frame | Call clips | `formats/call-clips.md` | Python + ffmpeg (`templates/call-clips`) |
+| An episode of an AI drama series (The Caged Oga): consistent cast, previously-on, subtitles | AI drama series | `formats/ai-drama-series.md` | fal (Nano Banana 3 + HappyWan), ElevenLabs |
+| A news carousel for the Pentridge Media accounts | News carousel | `formats/news-carousel.md` | `reels/aas-style` |
+| A phone tutorial that talks to the viewer's Claude voice mode, prompt in the caption | Talk to Claude | `formats/talk-to-claude.md` | Selfie take + captions |
+| A paid collab or brand deal (any format) | Sponsored post | `shared/sponsored-posts.md` | — |
 | A new cover, open, music bed or end card on a finished reel | Finish | `shared/music-and-end-card.md`, `shared/covers.md` | `templates/photo-open/finish.sh` |
 
-**Platform split:** TikTok gets carousels (they beat every reel there), Instagram gets reels tested as trial reels, Facebook waits for a page.
+**Platform split:** TikTok gets carousels (they beat every reel there), Instagram gets reels (often as trial reels), and Aki's personal Facebook profile, which performs best, gets every Instagram reel through Instagram's auto-share. Stats live in the Creator Dashboard.
 
 **When Aki sends a reference link,** run `shared/reference-intake.md` first.
 
@@ -56,8 +61,9 @@ Every format follows the same eight steps. The format guide tells you what chang
 - **Never clip a word:** cut from the audio, not Whisper's times, and re-check every cut (`shared/voice-and-audio.md`).
 - **No kicker tags:** covers and opens carry only the headline Aki gives.
 - **AI label:** turn it on for Adzo, the avatar and any AI video.
-- **CTA:** say "free web app" and "2 social accounts", and show postsocial.xyz. A "comment WORD" CTA only works once DM automation is live, so flag that every time.
-- **Budget:** no fal, Kling, Higgsfield or Seedance shots unless Aki brings that budget back. Research runs on Apify.
+- **CTA:** PostSocial reels say "free web app" and "2 social accounts", and show postsocial.xyz. A "comment WORD" CTA needs a comment-to-DM automation on that post, set up only with Aki's yes (`shared/comment-to-dm.md`).
+- **Sponsored posts:** on-screen disclosure, platform paid-partnership toggles, the sponsor's approval before publishing, and no sponsor or client names in this repo (`shared/sponsored-posts.md`).
+- **Budget:** fal (Nano Banana 3 frames, HappyWan video) is approved for the AI drama series since 11 Dec 2026; other paid generation (Kling, Higgsfield, Seedance) only when Aki brings that budget back. Scraping and research run on Treg.
 - **Secrets:** keys live in `/Users/sirakinb/Otto/.env`. Never print them or commit them.
 - **Outward actions:** never post, send or share without Aki's yes.
 

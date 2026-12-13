@@ -8,6 +8,7 @@ Working code for the newest formats, so the skill works in any project. Copy a f
 | `green-screen-news/` | `formats/green-screen-news.md` | Remotion project. `src/GS2.tsx` (Page with zooms and highlighter marks, Dark panel, Words, DateCard, dial, checklist). `tools/` has the cutout, audio-based pause cuts, punctuation and page capture |
 | `photo-open/` | `shared/covers.md`, `shared/music-and-end-card.md` | `open.mjs` makes the photo-title open, `endcard.mjs` the end card. `finish.sh` puts the open, end card and music bed on any finished reel in one pass. Includes Bebas Neue (OFL) and the Automation Hour image |
 | `quick-cleanup/` | `formats/quick-cleanup.md` | `cut.py`: remove listed stretches with click-free seams, optional punch-ins, two-pass loudness to -14 LUFS |
+| `call-clips/` | `formats/call-clips.md` | `pipeline.py` (prep, plan, cut, guard, fin, frame0), `who.py` speaker detection, topic card, 9:16 smiling cover |
 
 ## Requirements
 - **Tools:** Node 18+, ffmpeg, Python 3, and `uv` (Python deps run as `uv run --with faster-whisper --with numpy ...`).
