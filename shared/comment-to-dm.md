@@ -2,6 +2,9 @@
 
 "Comment WORD and I'll send you the link" works on Instagram and Facebook Pages through a Post Social automation. Threads gets a public reply only, and TikTok and YouTube can't do it at all, so their captions need a different CTA. Set one up only with Aki's yes: it messages real people.
 
+## Standing approval (19 Dec 2026)
+Aki approved comment-keyword CTAs with a Post Social automation for **Instagram list posts** (`formats/save-list.md`): one keyword per post, scoped to that post. Still show Aki the keyword, the DM text and the link with the post for its yes before scheduling. Other post types still need a separate yes.
+
 ## Scope it to one post
 An automation without `platform_post_id` answers that keyword on **every** post on the account. Always attach it to the one post:
 1. Create it with `create_automation` and `is_active: false` while the post is still scheduled.

@@ -1,6 +1,6 @@
 ---
 name: reel-formats
-description: Make one of Aki's proven short-form formats (RPN talking head, green-screen news, talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel, quick cleanup of someone else's clip, call clips, AI drama series, news carousel, talk to Claude, sponsored posts) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, music or the end card, wants a clip cleaned up, clips cut from a call, a drama episode, a sponsored post or a comment-to-DM CTA, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
+description: Make one of Aki's proven short-form formats (RPN talking head, proof-first reaction, save-list, AI skit, green-screen news, talking head, faceless explainer, reference remake, 3D brand explainer, avatar influencer, fighter, Adzo series, playbook, AI video, TikTok launch carousel, quick cleanup of someone else's clip, call clips, AI drama series, news carousel, talk to Claude, sponsored posts) for the PostSocial and @sirakinb tracks. Use when Aki asks for a new reel or carousel, sends a reference to remake, asks for a cover, music or the end card, wants a clip cleaned up, clips cut from a call, a drama episode, a sponsored post or a comment-to-DM CTA, or "do it like the X reel", or asks which format fits a topic. Holds the per-format build steps, templates to copy, visual examples and the shared rules for script, voice, sound, covers and posting.
 ---
 
 # Reel formats
@@ -30,6 +30,9 @@ Paths that start with `formats/`, `shared/`, `examples/`, `templates/` or `tools
 | An episode of an AI drama series (The Caged Oga): consistent cast, previously-on, subtitles | AI drama series | `formats/ai-drama-series.md` | fal (Nano Banana 3 + HappyWan), ElevenLabs |
 | A news carousel for the Pentridge Media accounts | News carousel | `formats/news-carousel.md` | `reels/aas-style` |
 | A phone tutorial that talks to the viewer's Claude voice mode, prompt in the caption | Talk to Claude | `formats/talk-to-claude.md` | Selfie take + captions |
+| Launch-day reel that opens on the tool doing one surprising thing, Aki in the split below (also two-panel comparisons) | Proof-first reaction | `formats/proof-first-reaction.md` | Remotion (`templates/rpn-talking-head`) |
+| A numbered list worth saving: 5–7 skills, plugins, prompts or repos, full list in the caption | Save-list | `formats/save-list.md` | Remotion (`templates/rpn-talking-head`) |
+| A phone-filmed comedy bit about using AI, POV line on screen (the weekly reach post) | AI skit | `formats/ai-skit.md` | Phone takes + captions |
 | A paid collab or brand deal (any format) | Sponsored post | `shared/sponsored-posts.md` | — |
 | A new cover, open, music bed or end card on a finished reel | Finish | `shared/music-and-end-card.md`, `shared/covers.md` | `templates/photo-open/finish.sh` |
 
@@ -37,13 +40,13 @@ Paths that start with `formats/`, `shared/`, `examples/`, `templates/` or `tools
 
 **When Aki sends a reference link,** run `shared/reference-intake.md` first.
 
-If two fit, ask Aki one short question. If the topic is news about a tool or AI, default to the RPN talking head. If it's a PostSocial feature with a reference reel attached, default to the reference remake.
+**Before picking, score the idea and check the format map in `shared/viral-playbook.md`** (built from the Dec 2026 study of what goes viral in AI short-form). If two fit, ask Aki one short question. If the topic is news about a tool or AI and Aki has tried it, default to the proof-first reaction; if not, the RPN talking head. If it's a PostSocial feature with a reference reel attached, default to the reference remake.
 
 ## 2. Work through the shared steps
 
 Every format follows the same eight steps. The format guide tells you what changes.
 
-1. **Angle.** Start from the topic Aki gives. Lead with the thing Aki is excited about, not a generic problem (`shared/script-and-captions.md`). Don't mine transcripts or pitch idea lists.
+1. **Angle and score.** Start from the topic Aki gives, and score it with `shared/viral-playbook.md` §1. Lead with the thing Aki is excited about, not a generic problem (`shared/script-and-captions.md`). Don't mine transcripts or pitch idea lists.
 2. **Script.** Write it with the content-system skill (hook, 60–75 s cap, verdict). Check every product claim against the product's own site or docs.
 3. **Voice.** Aki films, or use the right ElevenLabs voice (`shared/voice-and-audio.md`). Get word timestamps with faster-whisper.
 4. **Build.** Copy the template folder named in the format guide, then key every visual to a spoken word.
@@ -61,9 +64,12 @@ Every format follows the same eight steps. The format guide tells you what chang
 - **Never clip a word:** cut from the audio, not Whisper's times, and re-check every cut (`shared/voice-and-audio.md`).
 - **No kicker tags:** covers and opens carry only the headline Aki gives.
 - **AI label:** turn it on for Adzo, the avatar and any AI video.
+- **Hook:** frame 0 is proof (the thing happening, a result, a number), with the premise as on-screen text; speech lands the claim within 3 s (`shared/viral-playbook.md` §3).
+- **Speed tier:** a launch-day post may skip the music bed and end card to go out within hours (approved 19 Dec 2026).
 - **CTA:** PostSocial reels say "free web app" and "2 social accounts", and show postsocial.xyz. A "comment WORD" CTA needs a comment-to-DM automation on that post, set up only with Aki's yes (`shared/comment-to-dm.md`).
 - **Sponsored posts:** on-screen disclosure, platform paid-partnership toggles, the sponsor's approval before publishing, and no sponsor or client names in this repo (`shared/sponsored-posts.md`).
 - **Budget:** fal (Nano Banana 3 frames, HappyWan video) is approved for the AI drama series since 11 Dec 2026; other paid generation (Kling, Higgsfield, Seedance) only when Aki brings that budget back. Scraping and research run on Treg.
+- **References:** other creators' reels and the market study stay in the Otto workspace (`research/references/`, `research/viral-ai-2026-12/`), never in this public repo.
 - **Secrets:** keys live in `/Users/sirakinb/Otto/.env`. Never print them or commit them.
 - **Outward actions:** never post, send or share without Aki's yes.
 
