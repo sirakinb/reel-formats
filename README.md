@@ -29,7 +29,7 @@ Claude uses this as a skill (`SKILL.md`). For a person, start here: find the loo
 | A "comment WORD" CTA, with or without an email first | Comment-to-DM | [shared/comment-to-dm.md](shared/comment-to-dm.md) |
 | A new cover, open, music or end card on a finished reel | Finish | [shared/music-and-end-card.md](shared/music-and-end-card.md) |
 
-**Starting from a reference?** Follow [reference intake](shared/reference-intake.md). Past references are in [references/INDEX.md](references/INDEX.md).
+**Starting from a reference?** Follow [reference intake](shared/reference-intake.md). Past references live outside this public repo, in the Otto workspace at `research/references/INDEX.md`.
 
 Rules that apply to every format: [brand and look](shared/brand-and-look.md) · [script and captions](shared/script-and-captions.md) · [voice and audio](shared/voice-and-audio.md) · [covers](shared/covers.md) · [music and end card](shared/music-and-end-card.md) · [posting checklist](shared/posting-checklist.md)
 
